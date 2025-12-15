@@ -19,11 +19,16 @@ function App() {
   function funcSeaching(e){
     setSrch(e.target.value)
   }
+  function colorChange(text , srchbouncerch){
+    if (!srchbouncerch) return text ; 
+    const regex = new RegExp(`(${srchbouncerch})` , "gi")
+    return text.replace(regex, `<span style="color:red">$1</span>`)
+  }
   useEffect(()=>{
     const timer = setTimeout(()=>{
       setdebounceSrch(srch)
-    }, 5000)
-    return clearTimeout(timer)
+    }, 500)
+    return()=> clearTimeout(timer)
   }, [srch])
   function funSearch(){
     const searched = list.filter((val, idx)=>{
@@ -44,7 +49,9 @@ function App() {
     <input value={srch} onChange={funcSeaching}/>
     <button onClick={funSearch}>Search</button>
     {newSearched.map((val, idx)=>(
-      <div>{val}</div>
+      <div key={idx} dangerouslySetInnerHTML={{
+        __html: colorChange(val, srchbouncerch)
+      }}></div>
     ))}
     </div>
   );
